@@ -9,7 +9,7 @@ import { adminFetch } from '@/lib/admin-fetch'
 type Contest = {
   id: string; title: string; description: string; status: string
   startDate: string; endDate: string
-  entryFree: boolean; entryPro: boolean
+  entryFree: number; entryPro: number
   prizeFirst: number; prizeSecond: number; prizeThird: number
   taskCount: number; participantCount: number; prizePool: number
 }
@@ -54,9 +54,9 @@ function Field({ label, value, onChange, placeholder, type = 'text' }:
 const emptyForm = () => ({
   title: '', description: '',
   startDate: '', endDate: '',
-  entryFree: 'true', entryPro: 'true',
+  entryFree: '0', entryPro: '3000',
   taskCount: '5',
-  prizeFirst: '50000', prizeSecond: '30000', prizeThird: '20000',
+  prizeFirst: '200000', prizeSecond: '150000', prizeThird: '120000',
 })
 
 function statusCol(s: string) {
@@ -100,8 +100,8 @@ export default function AdminContestPage() {
           title: form.title, description: form.description,
           startDate: new Date(form.startDate).toISOString(),
           endDate: new Date(form.endDate).toISOString(),
-          entryFree: form.entryFree === 'true',
-          entryPro: form.entryPro === 'true',
+          entryFree: parseInt(form.entryFree) || 0,
+          entryPro: parseInt(form.entryPro) || 3000,
           taskCount: parseInt(form.taskCount) || 5,
           prizeFirst: parseInt(form.prizeFirst) || 0,
           prizeSecond: parseInt(form.prizeSecond) || 0,
@@ -156,6 +156,7 @@ export default function AdminContestPage() {
                   📅 {new Date(c.startDate).toLocaleDateString('mn-MN')} → {new Date(c.endDate).toLocaleDateString('mn-MN')}
                 </div>
                 <div style={{ ...fp, fontSize: 5, color: 'var(--cyan)' }}>👥 {c.participantCount} оролцогч</div>
+                <div style={{ ...fp, fontSize: 5, color: 'var(--dim2)' }}>🎟 Free: {c.entryFree === 0 ? 'үнэгүй' : `${c.entryFree?.toLocaleString()}₮`} · Pro: {c.entryPro?.toLocaleString()}₮</div>
                 <div style={{ ...fp, fontSize: 5, color: 'var(--yellow)' }}>🏆 {c.prizePool?.toLocaleString() ?? 0}₮ нийт шагнал</div>
                 <div style={{ ...fp, fontSize: 5, color: 'var(--green)' }}>🥇 {c.prizeFirst?.toLocaleString()}₮</div>
                 <div style={{ ...fp, fontSize: 5, color: 'var(--dim2)' }}>🥈 {c.prizeSecond?.toLocaleString()}₮</div>
@@ -182,6 +183,10 @@ export default function AdminContestPage() {
               <div style={{ flex: 1 }}><Field label='1-Р ШАГНАЛ (₮)' value={form.prizeFirst} onChange={v => setForm(f => ({ ...f, prizeFirst: v }))} type='number' /></div>
               <div style={{ flex: 1 }}><Field label='2-Р ШАГНАЛ (₮)' value={form.prizeSecond} onChange={v => setForm(f => ({ ...f, prizeSecond: v }))} type='number' /></div>
               <div style={{ flex: 1 }}><Field label='3-Р ШАГНАЛ (₮)' value={form.prizeThird} onChange={v => setForm(f => ({ ...f, prizeThird: v }))} type='number' /></div>
+            </div>
+            <div style={{ display: 'flex', gap: 12 }}>
+              <div style={{ flex: 1 }}><Field label='FREE ENTRY (₮, 0=үнэгүй)' value={form.entryFree} onChange={v => setForm(f => ({ ...f, entryFree: v }))} type='number' /></div>
+              <div style={{ flex: 1 }}><Field label='PRO ENTRY (₮)' value={form.entryPro} onChange={v => setForm(f => ({ ...f, entryPro: v }))} type='number' /></div>
             </div>
             <Field label='TASK ТОО' value={form.taskCount} onChange={v => setForm(f => ({ ...f, taskCount: v }))} type='number' />
             <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
