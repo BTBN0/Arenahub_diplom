@@ -43,7 +43,7 @@ function Field({ label, value, onChange, placeholder, type = 'text' }:
           onBlur={e => e.currentTarget.style.borderColor = 'var(--dim)'} />
       ) : (
         <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} type={type}
-          style={{ width: '100%', padding: '8px 10px', background: 'var(--bg)', border: '1px solid var(--dim)', color: 'var(--text)', ...fm, fontSize: 12, outline: 'none', boxSizing: 'border-box' }}
+          style={{ width: '100%', padding: '8px 10px', background: 'var(--bg)', border: '1px solid var(--dim)', color: 'var(--text)', ...fm, fontSize: 12, outline: 'none', boxSizing: 'border-box', colorScheme: 'dark' }}
           onFocus={e => e.currentTarget.style.borderColor = 'var(--red)'}
           onBlur={e => e.currentTarget.style.borderColor = 'var(--dim)'} />
       )}
@@ -53,7 +53,8 @@ function Field({ label, value, onChange, placeholder, type = 'text' }:
 
 const emptyForm = () => ({
   title: '', description: '',
-  startDate: '', endDate: '',
+  startDate: '', startTime: '10:00',
+  endDate: '', endTime: '22:00',
   entryFree: '0', entryPro: '3000',
   taskCount: '5',
   prizeFirst: '200000', prizeSecond: '150000', prizeThird: '120000',
@@ -91,15 +92,17 @@ export default function AdminContestPage() {
 
   const save = async () => {
     if (!form.title || !form.startDate || !form.endDate) {
-      notify(`Дутуу: title="${form.title}" start="${form.startDate}" end="${form.endDate}"`, 'var(--red)'); return
+      notify('Нэршил, эхлэх огноо, дуусах огноо шаардлагатай', 'var(--red)'); return
     }
+    const startISO = new Date(`${form.startDate}T${form.startTime || '00:00'}`).toISOString()
+    const endISO   = new Date(`${form.endDate}T${form.endTime || '00:00'}`).toISOString()
     setSaving(true)
     try {
-      const r = await adminFetch('/api/contest', {method: 'POST', 
+      const r = await adminFetch('/api/contest', {method: 'POST',
         body: JSON.stringify({
           title: form.title, description: form.description,
-          startDate: new Date(form.startDate).toISOString(),
-          endDate: new Date(form.endDate).toISOString(),
+          startDate: startISO,
+          endDate: endISO,
           entryFree: parseInt(form.entryFree) || 0,
           entryPro: parseInt(form.entryPro) || 3000,
           taskCount: parseInt(form.taskCount) || 5,
@@ -176,8 +179,12 @@ export default function AdminContestPage() {
             <Field label='НЭРШИЛ' value={form.title} onChange={v => setForm(f => ({ ...f, title: v }))} placeholder='Contest нэр' />
             <Field label='ТАЙЛБАР' value={form.description} onChange={v => setForm(f => ({ ...f, description: v }))} type='textarea' />
             <div style={{ display: 'flex', gap: 12 }}>
-              <div style={{ flex: 1 }}><Field label='ЭХЛЭХ ОГНОО' value={form.startDate} onChange={v => setForm(f => ({ ...f, startDate: v }))} type='datetime-local' /></div>
-              <div style={{ flex: 1 }}><Field label='ДУУСАХ ОГНОО' value={form.endDate} onChange={v => setForm(f => ({ ...f, endDate: v }))} type='datetime-local' /></div>
+              <div style={{ flex: 1 }}><Field label='ЭХЛЭХ ОГНОО' value={form.startDate} onChange={v => setForm(f => ({ ...f, startDate: v }))} type='date' /></div>
+              <div style={{ flex: 1 }}><Field label='ЭХЛЭХ ЦАГ' value={form.startTime} onChange={v => setForm(f => ({ ...f, startTime: v }))} type='time' /></div>
+            </div>
+            <div style={{ display: 'flex', gap: 12 }}>
+              <div style={{ flex: 1 }}><Field label='ДУУСАХ ОГНОО' value={form.endDate} onChange={v => setForm(f => ({ ...f, endDate: v }))} type='date' /></div>
+              <div style={{ flex: 1 }}><Field label='ДУУСАХ ЦАГ' value={form.endTime} onChange={v => setForm(f => ({ ...f, endTime: v }))} type='time' /></div>
             </div>
             <div style={{ display: 'flex', gap: 12 }}>
               <div style={{ flex: 1 }}><Field label='1-Р ШАГНАЛ (₮)' value={form.prizeFirst} onChange={v => setForm(f => ({ ...f, prizeFirst: v }))} type='number' /></div>
