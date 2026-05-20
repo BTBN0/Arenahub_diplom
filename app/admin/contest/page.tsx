@@ -91,7 +91,7 @@ export default function AdminContestPage() {
 
   const save = async () => {
     if (!form.title || !form.startDate || !form.endDate) {
-      notify('Title, startDate, endDate шаардлагатай', 'var(--red)'); return
+      notify(`Дутуу: title="${form.title}" start="${form.startDate}" end="${form.endDate}"`, 'var(--red)'); return
     }
     setSaving(true)
     try {
