@@ -48,6 +48,7 @@ li{margin-bottom:3pt;font-size:11pt;line-height:1.5;}
 .stat-lbl{font-size:8pt;text-transform:uppercase;margin-top:3pt;color:#444;}
 .abstract-box{border:1pt solid #666;padding:10pt 14pt;margin:10pt 0;page-break-inside:avoid;}
 .abstract-lang{font-weight:bold;font-size:10pt;text-transform:uppercase;border-bottom:1pt solid #ccc;padding-bottom:4pt;margin-bottom:6pt;letter-spacing:1px;}
+code{font-family:'Courier New',Courier,monospace;font-size:9pt;background:#f0f0f0;padding:1pt 4pt;border:1pt solid #ddd;}
 @media print{
   *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
   body{margin:0;}
@@ -71,7 +72,7 @@ li{margin-bottom:3pt;font-size:11pt;line-height:1.5;}
   <div class="cover-label">ДИПЛОМЫН АЖЛЫН ТАЙЛАН</div>
   <div class="cover-title">ARENAHUB</div>
   <div class="cover-subtitle">AI-Powered Gamified Coding Learning Platform</div>
-  <div class="cover-type">Full-Stack Website</div>
+  <div class="cover-type">Full-Stack Web Application</div>
   <div class="cover-sep"></div>
   <table class="cover-table">
     <tr><td>Оюутны нэр:</td><td>Б.Батбаясгалан</td></tr>
@@ -134,8 +135,9 @@ li{margin-bottom:3pt;font-size:11pt;line-height:1.5;}
   <div class="toc-entry-sub"><span class="toc-text">6.3 Authentication систем</span><span class="toc-dots"></span><span class="toc-page">5</span></div>
   <div class="toc-entry-sub"><span class="toc-text">6.4 Database бүтэц</span><span class="toc-dots"></span><span class="toc-page">6</span></div>
   <div class="toc-entry-sub"><span class="toc-text">6.5 AI систем</span><span class="toc-dots"></span><span class="toc-page">6</span></div>
-  <div class="toc-entry-sub"><span class="toc-text">6.6 Gamification систем</span><span class="toc-dots"></span><span class="toc-page">7</span></div>
-  <div class="toc-entry-sub"><span class="toc-text">6.7 Аюулгүй байдлын систем</span><span class="toc-dots"></span><span class="toc-page">7</span></div>
+  <div class="toc-entry-sub"><span class="toc-text">6.6 Gamification систем</span><span class="toc-dots"></span><span class="toc-page">6</span></div>
+  <div class="toc-entry-sub"><span class="toc-text">6.7 Төлбөрийн систем</span><span class="toc-dots"></span><span class="toc-page">7</span></div>
+  <div class="toc-entry-sub"><span class="toc-text">6.8 Аюулгүй байдлын систем</span><span class="toc-dots"></span><span class="toc-page">8</span></div>
   <div class="toc-entry"><span class="toc-text"><strong>7. Deployment</strong></span><span class="toc-dots"></span><span class="toc-page">8</span></div>
   <div class="toc-entry"><span class="toc-text"><strong>8. Туршилт ба Үр Дүн</strong></span><span class="toc-dots"></span><span class="toc-page">8</span></div>
   <div class="toc-entry"><span class="toc-text"><strong>9. Дүгнэлт</strong></span><span class="toc-dots"></span><span class="toc-page">9</span></div>
@@ -311,7 +313,7 @@ li{margin-bottom:3pt;font-size:11pt;line-height:1.5;}
 <div class="page-num">5</div>
 </div>
 
-<!-- 6.6-6.7 GAMIFICATION / SECURITY -->
+<!-- 6.6 GAMIFICATION -->
 <div class="page">
 <div class="content">
   <div class="running-header"><span>ArenaHub — Дипломын Тайлан</span><span>2026</span></div>
@@ -329,8 +331,49 @@ li{margin-bottom:3pt;font-size:11pt;line-height:1.5;}
     <tr><td>Leaderboard</td><td>Global XP ranking. PRO/VIP эрхтэй хэрэглэгчдэд.</td></tr>
     <tr><td>Contest</td><td>Мөнгөн шагналтай coding тэмцээн.</td></tr>
   </table>
-  <h2>6.7 Аюулгүй Байдлын Систем</h2>
-  <p class="tbl-caption no-indent"><em>Хүснэгт 6.4 — Аюулгүй Байдлын Арга Хэмжээнүүд</em></p>
+</div>
+<div class="page-num">6</div>
+</div>
+
+<!-- 6.7 ТӨЛБӨРИЙН СИСТЕМ -->
+<div class="page">
+<div class="content">
+  <div class="running-header"><span>ArenaHub — Дипломын Тайлан</span><span>2026</span></div>
+  <h2>6.7 Төлбөрийн Систем</h2>
+  <p>ArenaHub платформ нь хэрэглэгчдэд subscription болон AI token худалдан авах боломж олгох зорилгоор хоёр төрлийн төлбөрийн систем ашигласан. Үүнд Stripe ашигласан олон улсын Visa картын төлбөр болон QR code-д суурилсан demo төлбөрийн систем орно.</p>
+  <h3>6.7.1 Stripe Төлбөрийн Систем</h3>
+  <p>Stripe Checkout системийг ашиглан хэрэглэгчид Visa болон олон улсын картаар төлбөр хийх боломжтой. Хэрэглэгч pricing хуудаснаас PRO, VIP эсвэл AI token багц сонгосны дараа frontend хэсгээс <code>/api/payment/create-checkout-session</code> API endpoint руу хүсэлт илгээгдэнэ.</p>
+  <p>Backend хэсэг нь Stripe SDK ашиглан checkout session үүсгэж, MNT үнийг USD валют руу хөрвүүлэн Stripe payment gateway руу дамжуулдаг. Төлбөр амжилттай хийгдсэний дараа Stripe webhook event (<code>checkout.session.completed</code>) автоматаар сервер рүү илгээгдэнэ. Сервер webhook signature verification хийсний дараа database дээр дараах өөрчлөлтүүдийг автоматаар гүйцэтгэнэ:</p>
+  <ul>
+    <li>Payment record үүсгэх</li>
+    <li>Subscription идэвхжүүлэх</li>
+    <li>AI token balance нэмэгдүүлэх</li>
+    <li>Notification үүсгэх</li>
+  </ul>
+  <p>Энэхүү webhook architecture нь fully automated payment processing систем бий болгосон.</p>
+  <h3>6.7.2 QR Code Demo Төлбөр</h3>
+  <p>ArenaHub платформ нь дотоодын мобайл төлбөрийн системийн demo хэлбэрийг мөн хэрэгжүүлсэн. QR code нь динамикаар үүсгэгдэж, хэрэглэгч scan хийсний дараа progress animation ажиллан demo төлбөр баталгааждаг. Энэхүү хэсэг нь дипломын төслийн demo зориулалттай бөгөөд бодит банкны gateway холболт агуулаагүй.</p>
+  <h3>6.7.3 Төлбөрийн Аюулгүй Байдал</h3>
+  <p>Төлбөрийн системийн аюулгүй байдлыг хангах зорилгоор дараах хамгаалалтуудыг ашигласан: Stripe webhook signature verification, JWT болон NextAuth authentication, metadata validation, secure HTTPS connection. Хэрэглэгчийн картын мэдээлэл сервер дээр хадгалагддаггүй бөгөөд бүх sensitive payment processing Stripe систем дээр хийгддэг.</p>
+  <p class="tbl-caption no-indent"><em>Хүснэгт 6.5 — Төлбөрийн Системийн Онцлог</em></p>
+  <table>
+    <tr><th>Онцлог</th><th>Тайлбар</th></tr>
+    <tr><td>Олон улсын карт</td><td>Visa болон олон улсын картаар төлбөр хийх боломж</td></tr>
+    <tr><td>Auto activation</td><td>Fully automated subscription идэвхжүүлэлт</td></tr>
+    <tr><td>Webhook architecture</td><td>Secure, event-driven payment processing</td></tr>
+    <tr><td>Token economy</td><td>AI token balance-тай интеграц</td></tr>
+    <tr><td>QR Demo</td><td>Дотоодын мобайл төлбөрийн demo дэмжлэг</td></tr>
+  </table>
+</div>
+<div class="page-num">7</div>
+</div>
+
+<!-- 6.8 SECURITY -->
+<div class="page">
+<div class="content">
+  <div class="running-header"><span>ArenaHub — Дипломын Тайлан</span><span>2026</span></div>
+  <h2>6.8 Аюулгүй Байдлын Систем</h2>
+  <p class="tbl-caption no-indent"><em>Хүснэгт 6.6 — Аюулгүй Байдлын Арга Хэмжээнүүд</em></p>
   <table>
     <tr><th>Хамгаалалт</th><th>Тайлбар</th></tr>
     <tr><td>CSP Headers</td><td>XSS халдлагаас хамгаалах HTTP header</td></tr>
@@ -341,9 +384,6 @@ li{margin-bottom:3pt;font-size:11pt;line-height:1.5;}
     <tr><td>Rate limiting</td><td>IP болон user тутамд хүсэлтийн хязгаар</td></tr>
     <tr><td>VM sandbox</td><td>Code execution-г тусгаарлана</td></tr>
   </table>
-</div>
-<div class="page-num">6</div>
-</div>
 
 <!-- 7. DEPLOYMENT + 8. ТУРШИЛТ -->
 <div class="page">
@@ -385,7 +425,7 @@ li{margin-bottom:3pt;font-size:11pt;line-height:1.5;}
     <div class="stat-cell"><div class="stat-num">19</div><div class="stat-lbl">Admin Pages</div></div>
   </div>
 </div>
-<div class="page-num">7</div>
+<div class="page-num">8</div>
 </div>
 
 <!-- 9. ДҮГНЭЛТ + НОМ ЗҮЙ -->
@@ -411,7 +451,7 @@ li{margin-bottom:3pt;font-size:11pt;line-height:1.5;}
     <li>Hamari, J., Koivisto, J., &amp; Sarsa, H. (2014). <em>Does Gamification Work?</em> HICSS 2014.</li>
   </ol>
 </div>
-<div class="page-num">8</div>
+<div class="page-num">9</div>
 </div>
 
 </body>
