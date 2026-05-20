@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { ok, err, handleError } from '@/lib/api-helpers'
-import { getUser, requireAdmin } from '@/lib/auth'
+import { requireAdmin } from '@/lib/auth'
 import prisma from '@/lib/db'
 
 // GET /api/contest — active + upcoming contests
@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
 // POST /api/contest — admin create contest
 export async function POST(req: NextRequest) {
   try {
-    const payload = requireAdmin(req)
+    requireAdmin(req)
     const body = await req.json()
     const { title, description, startDate, endDate, entryFree, entryPro, taskCount, prizeFirst, prizeSecond, prizeThird } = body
 
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
         title, description: description||'',
         startDate: new Date(startDate),
         endDate:   new Date(endDate),
-        entryFree: entryFree ?? 10000,
+        entryFree: entryFree ?? 0,
         entryPro:  entryPro  ?? 3000,
         entryVip:  0,
         taskCount: taskCount || 5,
